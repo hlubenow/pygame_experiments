@@ -47,8 +47,10 @@ COLORS = {"black"   : (0, 0, 0),
           "red"     : (192, 0, 0),
           "white"   : (189, 190, 197)}
 
-BORDERX_PC = int((RESX_PC - RESX * SCALEFACTOR) / 2.)
-BORDERY_PC = int((RESY_PC - RESY * SCALEFACTOR) / 2.)
+
+# Point (BORDERWIDTH_PC, BORDERHEIGHT_PC) is point (0, 0) of the retro screen:
+BORDERWIDTH_PC  = int((RESX_PC - RESX * SCALEFACTOR) / 2.)
+BORDERHEIGHT_PC = int((RESY_PC - RESY * SCALEFACTOR) / 2.)
 
 #######################################
 
@@ -94,10 +96,10 @@ class Border(pygame.sprite.Sprite):
 
     def __init__(self):
         pygame.sprite.Sprite.__init__(self)
-        self.dimensions = ((RESX_PC - 2 * BORDERX_PC, BORDERY_PC, BORDERX_PC, 0),
-                           (BORDERX_PC, RESY_PC, 0, 0),
-                           (BORDERX_PC, RESY_PC, RESX_PC - BORDERX_PC, 0),
-                           (RESX_PC - 2 * BORDERX_PC, BORDERY_PC, BORDERX_PC, RESY_PC - BORDERY_PC))
+        self.dimensions = ((RESX_PC - 2 * BORDERWIDTH_PC, BORDERHEIGHT_PC, BORDERWIDTH_PC, 0),
+                           (BORDERWIDTH_PC, RESY_PC, 0, 0),
+                           (BORDERWIDTH_PC, RESY_PC, RESX_PC - BORDERWIDTH_PC, 0),
+                           (RESX_PC - 2 * BORDERWIDTH_PC, BORDERHEIGHT_PC, BORDERWIDTH_PC, RESY_PC - BORDERHEIGHT_PC))
         self.images = []
         self.rects  = []
         for i in self.dimensions:
@@ -128,8 +130,8 @@ class SomeRectangle(pygame.sprite.Sprite):
         self.setPosition(self.x, self.y)
 
     def setPosition(self, x, y):
-        x_pc = x * SCALEFACTOR + BORDERX_PC
-        y_pc = y * SCALEFACTOR + BORDERY_PC
+        x_pc = x * SCALEFACTOR + BORDERWIDTH_PC
+        y_pc = y * SCALEFACTOR + BORDERHEIGHT_PC
         self.rect.topleft = (x_pc, y_pc)
 
     def createImage(self):
